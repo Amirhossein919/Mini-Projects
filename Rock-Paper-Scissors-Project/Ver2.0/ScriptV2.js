@@ -29,7 +29,7 @@ if(Loaded){
   document.getElementById('Score').innerHTML = `Score: ${Score.Wins} Wins, ${Score.Losses} Losses, ${Score.Ties} Ties.`;
 }
 
-WhichMove = () =>{
+const WhichMove = () =>{
   let Random = Math.random();
 
   if(Random >= 0 && Random <= 1/3) return 'Rock';
@@ -39,7 +39,7 @@ WhichMove = () =>{
 
   let result = '';
 
-Result = (Move) =>{
+const Result = (Move) =>{
   let ComputerMove = WhichMove();
 
   if(Move === ComputerMove) result = 'Tie';
@@ -57,7 +57,7 @@ Result = (Move) =>{
     \nThe Result Is: <span class="result">${result}</span>`;
   }
 
-UpdateScore  = () =>{
+const UpdateScore  = () =>{
   if(result === 'Tie') Score.Ties ++;
   else if(result === 'You Win') Score.Wins ++;
   else if(result === 'You Lose') Score.Losses ++;
@@ -66,11 +66,11 @@ UpdateScore  = () =>{
     `Score: ${Score.Wins} Wins, ${Score.Losses} Losses, ${Score.Ties} Ties.`;
   localStorage.setItem('SavedScore', JSON.stringify(Score));
 }
-ShowScore = () =>{
+const ShowScore = () =>{
   document.getElementById('Score').innerHTML = 
     `Score: ${Score.Wins} Wins, ${Score.Losses} Losses, ${Score.Ties} Ties.`;
 }
-ResetScore = () =>{
+const ResetScore = () =>{
   Score = {
     Wins: 0,
     Losses: 0,
@@ -79,7 +79,7 @@ ResetScore = () =>{
   ShowScore();
 }
 let isAuto = false;
-AutoPlay = () =>{
+const AutoPlay = () =>{
   if(!isAuto){
     IntervalID = setInterval(() =>{
       let Move = WhichMove();
